@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mrp_shortage_list" model="ir.ui.view">
+        <field name="name">dnw.mrp.shortage.list</field>
+        <field name="model">dnw.mrp.shortage</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0" duplicate="0" action="action_open_production" type="object">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" display="always"/>
+                </header>
+                <field name="res_id" column_invisible="1"/>
+                <field name="product_id"/>
+                <field name="quantity" width="75px"/>
+                <field name="uom_id" groups="uom.group_uom"/>
+                <field name="production_id" width="150px"/>
+                <field name="needed_date" width="125px" decoration-danger="needed_date &lt; current_date"/>
+                <field name="problem" width="115px" widget="badge" decoration-danger="problem in ('none', 'overdue')"
+                       decoration-warning="problem in ('late', 'blocked')" decoration-success="problem == 'in_time'"/>
+                <field name="expected_date" width="100px"/>
+                <field name="days_late" optional="show" width="80px" invisible="not days_late"/>
+                <field name="document" width="115px"/>
+                <button name="action_open_document" type="object" title="Open the order or receipt that brings the part" icon="fa-external-link" invisible="not res_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="note" optional="show"/>
+                <field name="warehouse_id" optional="hide" groups="stock.group_stock_multi_warehouses"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="create_date" optional="hide"/>
+                <button name="action_open_forecast" type="object" title="Forecast of the part" icon="fa-area-chart"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mrp_shortage_search" model="ir.ui.view">
+        <field name="name">dnw.mrp.shortage.search</field>
+        <field name="model">dnw.mrp.shortage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="production_id"/>
+                <field name="document"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <filter name="problems" string="Problems" domain="[('problem', '!=', 'in_time')]"/>
+                <filter name="in_time" string="In Time" domain="[('problem', '=', 'in_time')]"/>
+                <separator/>
+                <filter name="none" string="Not Ordered" domain="[('problem', '=', 'none')]"/>
+                <filter name="overdue" string="Overdue" domain="[('problem', '=', 'overdue')]"/>
+                <filter name="late" string="Late" domain="[('problem', '=', 'late')]"/>
+                <filter name="blocked" string="Blocked" domain="[('problem', '=', 'blocked')]"/>
+                <separator/>
+                <filter name="date_differs" string="Receipt Has an Old Date" domain="[('date_differs', '=', True)]"/>
+                <separator/>
+                <filter name="my_orders" string="My Purchase Orders" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="next_days" string="Starts Within 7 Days" domain="[('needed_date', '&lt;=', 'today +7d')]"/>
+                <filter name="needed_date" string="Production Start" date="needed_date"/>
+                <group>
+                    <filter name="group_part" string="Part" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_production" string="Manufacturing Order" context="{'group_by': 'production_id'}"/>
+                    <filter name="group_problem" string="Problem" context="{'group_by': 'problem'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_buyer" string="Buyer" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_needed" string="Production Start" context="{'group_by': 'needed_date:week'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mrp_shortage" model="ir.actions.act_window">
+        <field name="name">Production Shortages</field>
+        <field name="res_model">dnw.mrp.shortage</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_problems': 1}</field>
+        <field name="cache" eval="False"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No part is missing or late</p>
+            <p>This list shows parts that confirmed manufacturing orders still wait for.
+            Parts that come in time are hidden, use the filter In Time to see them.
+            Press Refresh to calculate again. Parts sent to a subcontractor are not checked.</p>
+        </field>
+    </record>
+
+    <record id="action_mrp_shortage_open" model="ir.actions.server">
+        <field name="name">Production Shortages</field>
+        <field name="model_id" ref="model_dnw_mrp_shortage"/>
+        <field name="path">production-shortages</field>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_shortages()</field>
+        <field name="group_ids" eval="[Command.link(ref('mrp.group_mrp_user'))]"/>
+    </record>
+
+    <menuitem id="menu_mrp_shortage" name="Shortages" action="action_mrp_shortage_open"
+              parent="mrp.mrp_planning_menu_root" sequence="5" groups="mrp.group_mrp_user"/>
+</odoo>
