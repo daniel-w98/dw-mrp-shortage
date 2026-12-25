@@ -17,7 +17,7 @@ class MrpShortage(models.TransientModel):
     warehouse_id = fields.Many2one("stock.warehouse", readonly=True)
     product_id = fields.Many2one("product.product", string="Part", readonly=True)
     uom_id = fields.Many2one(related="product_id.uom_id", string="Unit")
-    quantity = fields.Float("Missing", digits="Product Unit", readonly=True)
+    quantity = fields.Float("Missing", digits="Product Unit of Measure", readonly=True)
     needed_date = fields.Date("Production Start", readonly=True, help="Planned start of the manufacturing order.")
     problem = fields.Selection([
         ("none", "Not ordered"),
@@ -34,7 +34,7 @@ class MrpShortage(models.TransientModel):
         "Expected", readonly=True,
         help="The later date of the receipt and the purchase order, or the end of the manufacturing order that makes the part.")
     days_late = fields.Integer(
-        readonly=True, aggregator="max",
+        readonly=True, group_operator="max",
         help="Overdue: days since the expected date. Late: days between the start of production and the expected date.")
     res_model = fields.Char(readonly=True)
     res_id = fields.Many2oneReference(model_field="res_model", readonly=True)
@@ -56,14 +56,14 @@ class MrpShortage(models.TransientModel):
         """Menu entry: calculate for the current user and show the list."""
         self.action_refresh()
         action = self.env["ir.actions.act_window"]._for_xml_id("dnw_mrp_shortage.action_mrp_shortage")
-        # After a page reload or a company switch the web client shows its stored action again, with old
-        # lines. It does not do that for an action with active_ids, then it runs this menu entry again.
-        action["context"] = {"search_default_problems": 1, "active_ids": self.env.companies.ids}
+        # A page reload or a company switch opens the action with this id again. The id of the menu entry
+        # makes sure that the list is calculated again too.
+        action["id"] = self.env.ref("dnw_mrp_shortage.action_mrp_shortage_open").id
         return action
 
     def action_refresh(self):
         """Replace the list of this user."""
-        self.browse().check_access("read")
+        self.check_access_rights("read")
         lines = self.env["dnw.mrp.shortage"].sudo()
         lines.search([("create_uid", "=", self.env.uid)]).unlink()
         lines.create(self._get_shortages())
@@ -87,7 +87,7 @@ class MrpShortage(models.TransientModel):
         self.ensure_one()
         action = self.product_id.action_product_forecast_report()
         action["context"] = {
-            "active_id": self.product_id.id, "active_model": "product.product", "warehouse_id": self.warehouse_id.id,
+            "active_id": self.product_id.id, "active_model": "product.product", "warehouse": self.warehouse_id.id,
         }
         return action
 
@@ -114,7 +114,7 @@ class MrpShortage(models.TransientModel):
         # The forecast needs all stock and purchase documents, also those the user may not read.
         # Parts at a subcontractor are left out, Odoo has no forecast there.
         moves = productions.sudo().filtered(lambda production: production.bom_id.type != "subcontract").move_raw_ids.filtered(
-            lambda move: move.product_id.is_storable and move.state in ("confirmed", "waiting", "partially_available"))
+            lambda move: move.product_id.type == "product" and move.state in ("confirmed", "waiting", "partially_available"))
         vals_list = []
         # a location can be outside all warehouses, then the forecast is made for the location
         for (warehouse, location), area_moves in moves.grouped(lambda move: (

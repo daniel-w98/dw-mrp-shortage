@@ -8,7 +8,7 @@ These tests show that the module does its job. Use a test database, never your r
 2. Install **Production Shortages**.
 3. "You" means a user with Manufacturing **Administrator** rights who may also use Purchase and Inventory.
 4. Create the vendor "Test Vendor".
-5. **For each test, make new products.** The part is **Goods** with **Track Inventory** and Test Vendor on the Purchase tab. The finished product has a bill of materials with one line: 1 part, unless the test says otherwise.
+5. **For each test, make new products.** The part is a **Storable Product** and Test Vendor on the Purchase tab. The finished product has a bill of materials with one line: 1 part, unless the test says otherwise.
 6. **Production order:** create a manufacturing order of 5, set **Scheduled Date** to today plus 10 days and confirm it.
 7. **Buy:** create a purchase order to Test Vendor, set **Expected Arrival**, confirm it.
 
@@ -81,7 +81,7 @@ Requirements: R1
 
 ### FT-SHT-13 Part without stock tracking (negative)
 Requirements: R1
-- Setup: the part is Goods **without** Track Inventory.
+- Setup: the part has the type **Consumable**.
 - Steps: make the production order. Check.
 - Expected: no line.
 

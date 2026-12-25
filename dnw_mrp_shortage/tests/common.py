@@ -25,7 +25,7 @@ class ShortageCase(TransactionCase):
         return self.now + timedelta(days=days)
 
     def _product(self, name="Part", **values):
-        return self.env["product.product"].create({"name": name, "is_storable": True, **values})
+        return self.env["product.product"].create({"name": name, "type": "product", **values})
 
     def _stock(self, product, quantity, warehouse=None):
         self.env["stock.quant"]._update_available_quantity(product, (warehouse or self.warehouse).lot_stock_id, quantity)

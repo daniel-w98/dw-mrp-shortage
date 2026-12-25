@@ -4,7 +4,7 @@
         <field name="name">dnw.mrp.shortage.list</field>
         <field name="model">dnw.mrp.shortage</field>
         <field name="arch" type="xml">
-            <list create="0" delete="0" edit="0" duplicate="0" action="action_open_production" type="object">
+            <tree create="0" delete="0" edit="0" duplicate="0" action="action_open_production" type="object">
                 <header>
                     <button name="action_refresh" type="object" string="Refresh" display="always"/>
                 </header>
@@ -27,7 +27,7 @@
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
                 <field name="create_date" optional="hide"/>
                 <button name="action_open_forecast" type="object" title="Forecast of the part" icon="fa-area-chart"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -53,7 +53,7 @@
                 <separator/>
                 <filter name="my_orders" string="My Purchase Orders" domain="[('user_id', '=', uid)]"/>
                 <separator/>
-                <filter name="next_days" string="Starts Within 7 Days" domain="[('needed_date', '&lt;=', 'today +7d')]"/>
+                <filter name="next_days" string="Starts Within 7 Days" domain="[('needed_date', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
                 <filter name="needed_date" string="Production Start" date="needed_date"/>
                 <group>
                     <filter name="group_part" string="Part" context="{'group_by': 'product_id'}"/>
@@ -70,9 +70,8 @@
     <record id="action_mrp_shortage" model="ir.actions.act_window">
         <field name="name">Production Shortages</field>
         <field name="res_model">dnw.mrp.shortage</field>
-        <field name="view_mode">list</field>
+        <field name="view_mode">tree</field>
         <field name="context">{'search_default_problems': 1}</field>
-        <field name="cache" eval="False"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No part is missing or late</p>
             <p>This list shows parts that confirmed manufacturing orders still wait for.
@@ -84,10 +83,9 @@
     <record id="action_mrp_shortage_open" model="ir.actions.server">
         <field name="name">Production Shortages</field>
         <field name="model_id" ref="model_dnw_mrp_shortage"/>
-        <field name="path">production-shortages</field>
         <field name="state">code</field>
         <field name="code">action = model.action_open_shortages()</field>
-        <field name="group_ids" eval="[Command.link(ref('mrp.group_mrp_user'))]"/>
+        <field name="groups_id" eval="[Command.link(ref('mrp.group_mrp_user'))]"/>
     </record>
 
     <menuitem id="menu_mrp_shortage" name="Shortages" action="action_mrp_shortage_open"

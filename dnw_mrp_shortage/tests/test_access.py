@@ -30,7 +30,7 @@ class TestAccess(ShortageCase):
         for method in ("action_open_production", "action_open_document", "action_open_forecast"):
             action = getattr(line, method)()
             if action.get("res_id"):
-                self.env[action["res_model"]].with_user(planner).browse(action["res_id"]).check_access("read")
+                self.env[action["res_model"]].with_user(planner).browse(action["res_id"]).check_access_rule("read")
         self.assertEqual(line.action_open_document()["res_id"], order.picking_ids.id, "The purchase order form needs more rights")
         with self.assertRaises(AccessError):
             line.write({"quantity": 0})

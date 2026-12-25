@@ -1,8 +1,10 @@
 from datetime import datetime
 
+from dateutil.relativedelta import relativedelta
 from freezegun import freeze_time
 from lxml import etree
 
+from odoo import fields
 from odoo.tests import Form, tagged
 from odoo.tools import format_date
 from odoo.tools.safe_eval import safe_eval
@@ -25,7 +27,7 @@ class TestShortages(ShortageCase):
         """Each variant has its own vendor."""
         color = self.env["product.attribute"].create({"name": "Color", "value_ids": [(0, 0, {"name": "Red"}), (0, 0, {"name": "Blue"})]})
         template = self.env["product.template"].create({
-            "name": "Cap", "is_storable": True,
+            "name": "Cap", "type": "product",
             "attribute_line_ids": [(0, 0, {"attribute_id": color.id, "value_ids": [(6, 0, color.value_ids.ids)]})],
         })
         red, blue = template.product_variant_ids
@@ -98,7 +100,7 @@ class TestShortages(ShortageCase):
         self.assertEqual(self._lines().production_id, production)
 
     def test_part_without_stock_tracking(self):
-        self._production(self._bom(self._product("Machine"), (self._product(is_storable=False), 1)))
+        self._production(self._bom(self._product("Machine"), (self._product(type="consu"), 1)))
         self.assertFalse(self._lines())
 
     def test_production_done(self):
@@ -118,7 +120,7 @@ class TestShortages(ShortageCase):
 
     def test_kit(self):
         """A kit in the bill of materials shows its parts."""
-        part, kit = self._product("Screw"), self._product("Kit", is_storable=False)
+        part, kit = self._product("Screw"), self._product("Kit", type="consu")
         self._bom(kit, (part, 4), type="phantom")
         self._production(self._bom(self._product("Machine"), (kit, 1)), 2)
         self._assert_line(self._lines(), product_id=part, quantity=8, problem="none")
@@ -328,12 +330,12 @@ class TestShortages(ShortageCase):
         self.assertEqual((action["res_model"], action["res_id"]), ("purchase.order", order.id))
         action = line.action_open_forecast()
         self.assertEqual(
-            action["context"], {"active_id": part.id, "active_model": "product.product", "warehouse_id": self.warehouse.id})
+            action["context"], {"active_id": part.id, "active_model": "product.product", "warehouse": self.warehouse.id})
 
     def test_filters(self):
         """The filters of the screen, used the way Odoo joins them."""
         view = self.env["dnw.mrp.shortage"].get_view(self.env.ref("dnw_mrp_shortage.view_mrp_shortage_search").id, "search")
-        domains = {node.get("name"): safe_eval(node.get("domain"), {"uid": self.env.uid})
+        domains = {node.get("name"): safe_eval(node.get("domain"), {"uid": self.env.uid, "context_today": lambda: fields.Date.context_today(self.env.user), "relativedelta": relativedelta})
                    for node in etree.fromstring(view["arch"]).iter("filter") if node.get("domain")}
         part, soon = self._simple(5, start=3)
         self._purchase(part, arrival=1)

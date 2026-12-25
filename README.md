@@ -1,4 +1,4 @@
-# Production Shortages for Odoo 19
+# Production Shortages for Odoo 17
 
 One list of all parts that are missing or late for your manufacturing orders: which part, how many, which order waits, when the part comes, and who to call. It only reads and never changes an order. Free and open source.
 
@@ -19,7 +19,7 @@ One list of all parts that are missing or late for your manufacturing orders: wh
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `17.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Production Shortages** and press **Activate**.
 
@@ -27,7 +27,7 @@ It also installs Manufacturing, Purchase and Inventory. Try new modules on a cop
 
 ## Good to know
 
-- It is for Odoo 19 only.
+- This branch is for Odoo 17.
 - Parts sent to a subcontractor are not checked. All limits are in the [module README](dnw_mrp_shortage/README.md).
 
 ## Documents
