@@ -1,39 +1,39 @@
-<section class="container" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; color:#141821; background-color:#fbfbfc; padding:24px 16px">
-<img src="icon.png" alt="DW icon" width="64" height="64" style="width:64px; height:64px; margin-bottom:12px"/>
-<h1 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:34px; font-weight:600; line-height:1.15; color:#141821; margin:0 0 8px 0">Production Shortages</h1>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; margin:0 0 12px 0">One list of all parts that are missing or late for your manufacturing orders. It only reads and never changes an order.</p>
-<p style="margin:0 0 8px 0"><span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Odoo 17</span>
-<span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Community and Enterprise</span>
-<span style="display:inline-block; font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Free, LGPL-3</span></p>
-<img src="01_list_ee.png" alt="Enterprise: the list of missing and late parts with order, problem, date and vendor" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">The problem</h2>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Which part is missing, and for which order?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Odoo shows one component status per manufacturing order. To find the part, you open the orders one by one.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">A new vendor date does not reach production</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">The buyer enters a later date on the purchase order. In Odoo 17 the receipt keeps the old date, and the manufacturing order still looks fine.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">A receipt that never came</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">The part should have been here last week. The manufacturing order still says it is expected.</p>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">How it works</h2>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">1. Open the list</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Under Manufacturing &gt; Planning &gt; Shortages you see each part, the missing quantity, the order that waits, the problem, the expected date and the vendor.</p>
-<img src="01_list_ce.png" alt="Community: the list of missing and late parts" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">2. Group by vendor and call</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">All parts of one vendor are together. One click opens the purchase order.</p>
-<img src="02_vendor_ce.png" alt="Community: the list grouped by vendor" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">3. Refresh</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">After your changes, press Refresh. Solved parts leave the list.</p>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Example</h2>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Demo company, 25 December:</p>
-<table class="table table-bordered" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:15px; color:#141821; width:100%; border:1px solid #d9dce3; margin:0 0 12px 0">
-<thead><tr><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">Part</th><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">Missing</th><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">Production start</th><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">Problem</th><th style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top; background-color:#f0f1f4">Why</th></tr></thead>
+<section class="container" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; color:#141821; padding:24px 16px">
+<img src="icon.png" alt="DW icon" width="64" height="64" style="margin-bottom:12px"/>
+<h1 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:34px; font-weight:600; color:#141821; margin:0 0 8px 0">Production Shortages</h1>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; margin:0 0 12px 0">One list of all parts that are missing or late for your manufacturing orders. It only reads and never changes an order.</p>
+<p style="margin:0 0 8px 0"><span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Odoo 17</span>
+<span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Community and Enterprise</span>
+<span class="d-inline-block" style="font-size:14px; color:#141821; border:1px solid #d9dce3; border-radius:6px; padding:3px 10px; margin:0 6px 8px 0">Free, LGPL-3</span></p>
+<img src="01_list_ee.png" alt="Enterprise: the list of missing and late parts with order, problem, date and vendor" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">The problem</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Which part is missing, and for which order?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Odoo shows one component status per manufacturing order. To find the part, you open the orders one by one.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">A new vendor date does not reach production</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">The buyer enters a later date on the purchase order. In Odoo 17 the receipt keeps the old date, and the manufacturing order still looks fine.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">A receipt that never came</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">The part should have been here last week. The manufacturing order still says it is expected.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">How it works</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">1. Open the list</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Under Manufacturing &gt; Planning &gt; Shortages you see each part, the missing quantity, the order that waits, the problem, the expected date and the vendor.</p>
+<img src="01_list_ce.png" alt="Community: the list of missing and late parts" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">2. Group by vendor and call</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">All parts of one vendor are together. One click opens the purchase order.</p>
+<img src="02_vendor_ce.png" alt="Community: the list grouped by vendor" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">3. Refresh</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">After your changes, press Refresh. Solved parts leave the list.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Example</h2>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Demo company, 25 December:</p>
+<table class="table table-bordered w-100" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:15px; color:#141821; border:1px solid #d9dce3; margin:0 0 12px 0">
+<thead><tr><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px">Part</th><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px">Missing</th><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px">Production start</th><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px">Problem</th><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px">Why</th></tr></thead>
 <tbody>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Shaft seal</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">4</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Dec 28</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Overdue</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Should have arrived on Dec 21</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Pump housing</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">1</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Dec 28</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Late, 8 days</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">New vendor date Jan 5, the receipt still says Dec 30</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Impeller</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">4</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Jan 1</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Blocked</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Made in house, and its own order waits for steel</td></tr>
-<tr><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Pressure gauge</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">2</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Jan 6</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Not ordered</td><td style="border:1px solid #d9dce3; padding:8px 10px; text-align:left; vertical-align:top">Only a request for quotation</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Shaft seal</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">4</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Dec 28</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Overdue</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Should have arrived on Dec 21</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Pump housing</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">1</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Dec 28</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Late, 8 days</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">New vendor date Jan 5, the receipt still says Dec 30</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Impeller</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">4</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Jan 1</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Blocked</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Made in house, and its own order waits for steel</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Pressure gauge</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">2</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Jan 6</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Not ordered</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px">Only a request for quotation</td></tr>
 </tbody></table>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">What you get</h2>
-<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">What you get</h2>
+<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; padding-left:20px; margin:0 0 12px 0">
 <li style="margin-bottom:6px">Five clear answers: Not ordered, Overdue, Late, Blocked, In time.</li>
 <li style="margin-bottom:6px">The later of the two dates, on the receipt and on the purchase order, with a note when they differ.</li>
 <li style="margin-bottom:6px">Parts that are made in house, over all levels.</li>
@@ -41,31 +41,31 @@
 <li style="margin-bottom:6px">Filters, grouping by part, order, vendor, buyer or week, and Odoo's normal export.</li>
 <li style="margin-bottom:6px">For users with Manufacturing rights. They need no Purchase rights.</li>
 </ul>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Same screens in Community and Enterprise</h2>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">The list</h3>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Same screens in Community and Enterprise</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">The list</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
-<img src="01_list_ce.png" alt="Community: the list of missing and late parts" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="01_list_ce.png" alt="Community: the list of missing and late parts" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
-<img src="01_list_ee.png" alt="Enterprise: the list of missing and late parts" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="01_list_ee.png" alt="Enterprise: the list of missing and late parts" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 </div>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Grouped by vendor</h3>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Grouped by vendor</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Community</p>
-<img src="02_vendor_ce.png" alt="Community: the list grouped by vendor" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Community</p>
+<img src="02_vendor_ce.png" alt="Community: the list grouped by vendor" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
-<img src="02_vendor_ee.png" alt="Enterprise: the list grouped by vendor" class="img-fluid" style="width:100%; height:auto; border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Enterprise</p>
+<img src="02_vendor_ee.png" alt="Enterprise: the list grouped by vendor" class="img-fluid w-100" style="border:1px solid #d9dce3; border-radius:6px; margin:4px 0 16px 0"/>
 </div>
 </div>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Good to know</h2>
-<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Good to know</h2>
+<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; padding-left:20px; margin:0 0 12px 0">
 <li style="margin-bottom:6px">It only reads. It does not plan again and does not change dates.</li>
 <li style="margin-bottom:6px">This version is for Odoo 17.</li>
 <li style="margin-bottom:6px">Parts sent to a subcontractor are not checked, because Odoo has no forecast there.</li>
@@ -74,20 +74,19 @@
 <li style="margin-bottom:6px">Installing it also installs Manufacturing, Purchase and Inventory.</li>
 <li style="margin-bottom:6px">Measured with 500 open manufacturing orders of 10 parts: about half a second.</li>
 </ul>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Set up in two steps</h2>
-<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; padding-left:20px; margin:0 0 12px 0">
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Set up in two steps</h2>
+<ul style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; padding-left:20px; margin:0 0 12px 0">
 <li style="margin-bottom:6px"><strong>Install</strong> the module Production Shortages. There is nothing to configure.</li>
 <li style="margin-bottom:6px"><strong>Open</strong> Manufacturing &gt; Planning &gt; Shortages.</li>
 </ul>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Questions and answers</h2>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">The manufacturing order says fine, the list says late. Why?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">The manufacturing order looks at the date of the receipt. The list also looks at the date on the purchase order, and takes the later one.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Why does an order miss a part that is in stock?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">The stock is reserved for another order. Unreserve that order and press Refresh.</p>
-<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; line-height:1.3; color:#141821; margin:24px 0 6px 0">Does the list update itself?</h3>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">No. It is calculated when you open the menu and when you press Refresh.</p>
-<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">About</h2>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Made by Daniel Widjojo, danielwidjojo.dev. Odoo implementation, custom development and training, Odoo 12 to 19, Community and Enterprise.</p>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#4a5263; margin:0 0 12px 0">Free help by email with a problem in this module: <a href="mailto:hello@danielwidjojo.dev" style="color:#1d4ed8">hello@danielwidjojo.dev</a></p>
-<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; line-height:1.6; color:#141821; margin:0 0 12px 0">Need something like this for your company? Write to me.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">Questions and answers</h2>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">The manufacturing order says fine, the list says late. Why?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">The manufacturing order looks at the date of the receipt. The list also looks at the date on the purchase order, and takes the later one.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Why does an order miss a part that is in stock?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">The stock is reserved for another order. Unreserve that order and press Refresh.</p>
+<h3 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:19px; font-weight:600; color:#141821; margin:24px 0 6px 0">Does the list update itself?</h3>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">No. It is calculated when you open the menu and when you press Refresh.</p>
+<h2 style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:26px; font-weight:600; color:#141821; margin:40px 0 12px 0; padding-top:24px; border-top:1px solid #d9dce3">About</h2>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#4a5263; margin:0 0 12px 0">Free help by email with a problem in this module: <a href="mailto:hello@danielwidjojo.dev" style="color:#1d4ed8">hello@danielwidjojo.dev</a></p>
+<p style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-size:16px; color:#141821; margin:0 0 12px 0">Need something like this for your company? Write to me.</p>
 </section>
