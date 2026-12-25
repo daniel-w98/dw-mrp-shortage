@@ -1,6 +1,6 @@
 {
     "name": "Production Shortages",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "summary": "One list of all parts that are missing or late for your manufacturing orders",
     "category": "Supply Chain/Manufacturing",
     "author": "Daniel Widjojo",

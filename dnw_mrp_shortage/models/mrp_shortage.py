@@ -17,7 +17,7 @@ class MrpShortage(models.TransientModel):
     warehouse_id = fields.Many2one("stock.warehouse", readonly=True)
     product_id = fields.Many2one("product.product", string="Part", readonly=True)
     uom_id = fields.Many2one(related="product_id.uom_id", string="Unit")
-    quantity = fields.Float("Missing", digits="Product Unit", readonly=True)
+    quantity = fields.Float("Missing", digits="Product Unit of Measure", readonly=True)
     needed_date = fields.Date("Production Start", readonly=True, help="Planned start of the manufacturing order.")
     problem = fields.Selection([
         ("none", "Not ordered"),
@@ -55,11 +55,7 @@ class MrpShortage(models.TransientModel):
     def action_open_shortages(self):
         """Menu entry: calculate for the current user and show the list."""
         self.action_refresh()
-        action = self.env["ir.actions.act_window"]._for_xml_id("dnw_mrp_shortage.action_mrp_shortage")
-        # After a page reload or a company switch the web client shows its stored action again, with old
-        # lines. It does not do that for an action with active_ids, then it runs this menu entry again.
-        action["context"] = {"search_default_problems": 1, "active_ids": self.env.companies.ids}
-        return action
+        return self.env["ir.actions.act_window"]._for_xml_id("dnw_mrp_shortage.action_mrp_shortage")
 
     def action_refresh(self):
         """Replace the list of this user."""

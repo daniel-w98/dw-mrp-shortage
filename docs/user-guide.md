@@ -1,6 +1,6 @@
 # Production Shortages: user guide
 
-For Odoo 19, Community and Enterprise. Free, LGPL-3.
+For Odoo 18, Community and Enterprise. Free, LGPL-3.
 
 ## What it does
 

@@ -1,6 +1,6 @@
-# Production Shortages: test report for Odoo 19
+# Production Shortages: test report for Odoo 18
 
-Date: 25 December 2026. Odoo 19.0, Community and Enterprise. Module version 19.0.1.0.0.
+Date: 25 December 2026. Odoo 18.0, Community and Enterprise. Module version 18.0.1.0.0.
 
 **Result: no serious problem is open.** No production planner outside our team has reviewed the list yet.
 
@@ -16,9 +16,13 @@ There are 43 tests. They cover stock, purchase orders, vendor dates, sub-assembl
 
 The skipped test needs the subcontracting app.
 
-## A week in a small factory
+## Compared with the Odoo 19 version
 
-A tester worked out by hand which rows a planner should see for 12 manufacturing orders, before running the module. All 24 rows agreed, on Community and Enterprise. The tester then found that a part made in house looked in time while its own order was waiting. The problem **Blocked** was added for this.
+The module was made and tested on Odoo 19 first. A tester then compared every changed line with the source of Odoo 18 and ran the earlier test cases again on Community: stock, receipts, orders, vendors, lots, units, sub-assemblies over three levels, companies, time zones and access. They passed on Odoo 18.
+
+The two delays that Odoo does not show were checked again on Odoo 18. A later date on the purchase order leaves the receipt and the component status on the old date. An overdue receipt still says **Exp** with the old date.
+
+The module updates without warnings and uninstalls cleanly.
 
 ## Screens
 
@@ -38,17 +42,8 @@ Tested in the browser with scripts on the demo company, pictures checked.
 
 | Open manufacturing orders, 10 parts each | Refresh |
 |---|---|
-| 100 | 0.1 seconds |
-| 500 | 0.6 seconds |
-
-## Found and fixed before release
-
-- The forecast button could open another part.
-- A vendor of another product variant, or an expired vendor price, was shown.
-- The same part on two lines of a bill of materials gave two rows.
-- Parts taken from a location outside all warehouses were not checked.
-- A page reload or a company switch showed old rows.
-- A user without Purchase rights got an error when opening the purchase order. The receipt opens instead.
+| 100 | 0.2 seconds |
+| 500 | 0.7 to 0.8 seconds |
 
 ## Points found, not changed
 

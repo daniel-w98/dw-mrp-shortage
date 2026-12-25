@@ -1,8 +1,10 @@
 from datetime import datetime
 
+from dateutil.relativedelta import relativedelta
 from freezegun import freeze_time
 from lxml import etree
 
+from odoo import fields
 from odoo.tests import Form, tagged
 from odoo.tools import format_date
 from odoo.tools.safe_eval import safe_eval
@@ -333,7 +335,7 @@ class TestShortages(ShortageCase):
     def test_filters(self):
         """The filters of the screen, used the way Odoo joins them."""
         view = self.env["dnw.mrp.shortage"].get_view(self.env.ref("dnw_mrp_shortage.view_mrp_shortage_search").id, "search")
-        domains = {node.get("name"): safe_eval(node.get("domain"), {"uid": self.env.uid})
+        domains = {node.get("name"): safe_eval(node.get("domain"), {"uid": self.env.uid, "context_today": lambda: fields.Date.context_today(self.env.user), "relativedelta": relativedelta})
                    for node in etree.fromstring(view["arch"]).iter("filter") if node.get("domain")}
         part, soon = self._simple(5, start=3)
         self._purchase(part, arrival=1)
