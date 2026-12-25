@@ -1,7 +1,7 @@
 {
     "name": "Production Shortages",
     "version": "18.0.1.0.0",
-    "summary": "One list of all parts that are missing or late for your manufacturing orders",
+    "summary": "Material shortage, component shortage, missing components: one list of all parts that are missing or late for your manufacturing orders",
     "category": "Supply Chain/Manufacturing",
     "author": "Daniel Widjojo",
     "website": "https://danielwidjojo.dev",
