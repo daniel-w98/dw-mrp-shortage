@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_mrp_shortage_user,shortage user,dnw.mrp.shortage,mrp.group_mrp_user,r,
+rule_mrp_shortage_own,Production shortage: own list,dnw.mrp.shortage,,crud,"[('create_uid', '=', user.id), ('company_id', 'in', company_ids)]"

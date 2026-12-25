@@ -1,6 +1,6 @@
 # Production Shortages: user guide
 
-For Odoo 19, Community and Enterprise. Free, LGPL-3.
+For Odoo 20, Community and Enterprise. Free, LGPL-3.
 
 ## What it does
 
@@ -21,7 +21,7 @@ Each row is one part for one manufacturing order. The orders that start first ar
 | Row | What it tells you |
 |---|---|
 | Shaft seal, 4 missing, Overdue | P00001 should have arrived on 21 December. The first pump order waits for it |
-| Pump housing, 1 missing, Late, 8 days | The buyer entered 5 January on P00002. The receipt still says 30 December |
+| Pump housing, 1 missing, Late, 8 days | P00002 arrives on 5 January, after the pump order starts |
 | Steel coil, 6 missing, Late, 3 days | It comes on 3 January, the impellers start on 31 December |
 | Impeller, 4 missing, Blocked | The impellers are made in house, and their own order waits for the steel coil |
 | Pressure gauge, 2 missing, Not ordered | There is only a request for quotation, P00005. Nobody confirmed it |
@@ -59,8 +59,11 @@ Press **Refresh** after your changes.
 **Why does an order that starts first miss a part that is in stock?**
 The stock is reserved for another order. Odoo gives the part to the order that reserved it. Unreserve the other order, then press **Refresh**.
 
-**The manufacturing order says everything is fine, but the list says late. Who is right?**
-Look at the note. Often the buyer entered a later date on the purchase order, and the receipt still has the old one. The manufacturing order looks at the receipt. The list takes the later date.
+**The manufacturing order says expected, but the list says overdue. Who is right?**
+The list. The receipt should already be here.
+
+**What does the note "Receipt still says" mean?**
+The date on the purchase order is later than the date on the receipt. Odoo 20 moves the receipt when you change the order, so you see this mostly on receipts from before an upgrade. The list takes the later date.
 
 **Does it plan again for me?**
 No. It only reads. You decide what to do.

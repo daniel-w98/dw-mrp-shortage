@@ -8,7 +8,7 @@ These tests show that the module does its job. Use a test database, never your r
 2. Install **Production Shortages**.
 3. "You" means a user with Manufacturing **Administrator** rights who may also use Purchase and Inventory.
 4. Create the vendor "Test Vendor".
-5. **For each test, make new products.** The part is **Goods** with **Track Inventory** and Test Vendor on the Purchase tab. The finished product has a bill of materials with one line: 1 part, unless the test says otherwise.
+5. **For each test, make new products.** The part is **Goods** with **Track Inventory** (if lots are turned on: **Tracking** By Quantity) and Test Vendor on the Purchase tab. The finished product has a bill of materials with one line: 1 part, unless the test says otherwise.
 6. **Production order:** create a manufacturing order of 5, set **Scheduled Date** to today plus 10 days and confirm it.
 7. **Buy:** create a purchase order to Test Vendor, set **Expected Arrival**, confirm it.
 
@@ -45,8 +45,8 @@ Requirements: R3, R4, R6
 
 ### FT-SHT-06 The vendor gives a later date
 Requirements: R4
-- Steps: make the production order. Buy 5 with arrival today plus 5. Then change **Expected Arrival** on the confirmed order line to today plus 15. Check. Open the receipt, change its **Scheduled Date** to today plus 15. Check.
-- Expected: first Late, Expected today plus 15, Days Late 5, Note "Receipt still says" with the date of today plus 5. The manufacturing order itself still shows the old date. Then the same line without the note.
+- Steps: make the production order. Buy 5 with arrival today plus 5. Then change **Expected Arrival** on the confirmed order line to today plus 15. Check. Open the receipt and look at its **Scheduled Date**.
+- Expected: Late, Expected today plus 15, Days Late 5, no Note. The receipt has moved to today plus 15, and the manufacturing order shows late too.
 
 ### FT-SHT-07 Overdue
 Requirements: R3
@@ -65,13 +65,13 @@ Requirements: R2, R3, R6
 
 ### FT-SHT-10 Sub-assembly made in house
 Requirements: R3, R5
-- Setup: finished product uses 1 sub-assembly. The sub-assembly has its own bill of materials with 1 raw part, and **Manuf. Lead Time** 2 days. The raw part has Test Vendor.
-- Steps: make the production order of the finished product. Make a production order of 5 sub-assemblies with Scheduled Date today plus 3 and confirm it. Buy 5 raw parts with arrival today plus 20. Check. Then change the arrival of the raw parts to today plus 1, on the purchase order and on the receipt. Check.
+- Setup: finished product uses 1 sub-assembly. The sub-assembly has its own bill of materials with 1 raw part, and **Manufacturing Lead Time** 2 days (tab **Miscellaneous** of the bill of materials). The raw part has Test Vendor.
+- Steps: make the production order of the finished product. Make a production order of 5 sub-assemblies with Scheduled Date today plus 3 and confirm it. Buy 5 raw parts with arrival today plus 20. Check. Then change **Expected Arrival** of the raw parts to today plus 1 on the purchase order. Check.
 - Expected: first two lines. The raw part of the sub-assembly order: Late, Expected today plus 20, Days Late 17. The sub-assembly of the finished product: Blocked, Expected today plus 5, Comes From the sub-assembly order, Note "waits for parts". Then no line with the default filter.
 
 ### FT-SHT-11 A later order holds the stock
 Requirements: R1, Rules
-- Steps: confirm a production order of 5 with Scheduled Date today plus 20. Count 5 of the part into stock. On that order press **Check availability**. Then make a second order of 5 with Scheduled Date today plus 5. Check.
+- Steps: confirm a production order of 5 with Scheduled Date today plus 20. Count 5 of the part into stock. On that order choose **Reserve** in the gear menu. Then make a second order of 5 with Scheduled Date today plus 5. Check.
 - Expected: the order of today plus 5 shows 5 Not ordered, although 5 are in the warehouse. The later order has no line. To solve it, unreserve the later order.
 
 ### FT-SHT-12 Draft and cancelled orders (negative)

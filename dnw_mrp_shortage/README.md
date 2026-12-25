@@ -1,6 +1,6 @@
 # Production Shortages
 
-One list of all parts that are missing or late for your manufacturing orders. Odoo 19, Community and Enterprise.
+One list of all parts that are missing or late for your manufacturing orders. Odoo 20, Community and Enterprise.
 
 It only reads. It never changes an order, a date or stock.
 
@@ -8,7 +8,8 @@ It only reads. It never changes an order, a date or stock.
 
 - A list **Shortages** under **Manufacturing > Planning**. One row for each part and the order that brings it.
 - Shows the missing quantity, the manufacturing order, its start, the problem, the expected date, the order that brings the part, the vendor and the buyer.
-- Sees two delays that the component status of Odoo 19 does not show: a later date on the purchase order while the receipt keeps the old date, and a receipt that should already be here.
+- Sees a delay that the component status of Odoo 20 does not show: a receipt that should already be here.
+- Takes the later of the receipt date and the purchase order date. Odoo 20 moves the receipt when the date on the order changes, so they differ mostly on receipts from before an upgrade.
 - Follows parts that are made in house. If their own order has a problem, the order above it is shown as blocked.
 
 ## Set up
@@ -45,7 +46,7 @@ Click a row to open the manufacturing order. The buttons open the order that bri
 - Stock in another warehouse is not counted.
 - Blocked does not calculate a new date.
 - The list does not refresh itself while it is open.
-- Speed on a test database with 500 open manufacturing orders of 10 parts each: about half a second.
+- Speed was not measured on Odoo 20. Measured on Odoo 19, with 500 open manufacturing orders of 10 parts each: about half a second.
 
 ## Technical notes
 

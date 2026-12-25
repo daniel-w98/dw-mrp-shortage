@@ -153,7 +153,7 @@ class MrpShortage(models.TransientModel):
 
         order_line, expected = incoming.purchase_line_id, incoming.date
         if order_line.date_planned and order_line.date_planned > incoming.date:
-            # Odoo does not move the receipt when the buyer enters a later date on the purchase order
+            # receipts from before the upgrade to Odoo 20 can still have the date from before a change
             expected = order_line.date_planned
         if self._get_day(expected) > self._get_day(incoming.date):
             vals["date_differs"] = True

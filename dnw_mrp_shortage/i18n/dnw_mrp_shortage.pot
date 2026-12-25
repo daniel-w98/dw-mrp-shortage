@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e-20260817\n"
+"Project-Id-Version: Odoo Server 20.0+e-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 00:58+0000\n"
-"PO-Revision-Date: 2026-12-25 00:58+0000\n"
+"POT-Creation-Date: 2026-12-25 07:03+0000\n"
+"PO-Revision-Date: 2026-12-25 07:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -167,6 +167,12 @@ msgid "Note"
 msgstr ""
 
 #. module: dnw_mrp_shortage
+#: model:ir.module.module,summary:base.module_dnw_mrp_shortage
+msgid ""
+"One list of all parts that are missing or late for your manufacturing orders"
+msgstr ""
+
+#. module: dnw_mrp_shortage
 #: model_terms:ir.ui.view,arch_db:dnw_mrp_shortage.view_mrp_shortage_list
 msgid "Open the order or receipt that brings the part"
 msgstr ""
@@ -214,6 +220,7 @@ msgstr ""
 #. module: dnw_mrp_shortage
 #: model:ir.actions.act_window,name:dnw_mrp_shortage.action_mrp_shortage
 #: model:ir.actions.server,name:dnw_mrp_shortage.action_mrp_shortage_open
+#: model:ir.module.module,shortdesc:base.module_dnw_mrp_shortage
 msgid "Production Shortages"
 msgstr ""
 

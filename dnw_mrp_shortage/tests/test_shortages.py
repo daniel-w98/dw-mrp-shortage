@@ -140,16 +140,24 @@ class TestShortages(ShortageCase):
         self.assertEqual(production.components_availability_state, "late")
 
     def test_vendor_changes_date(self):
-        """The buyer enters a later date. Odoo keeps the old date on the receipt and calls the order fine."""
+        """The buyer enters a later date. Odoo moves the receipt too."""
         part, production = self._simple(5, start=10)
         order = self._purchase(part, arrival=4)
         order.order_line.date_planned = self._day(20)
         line = self._lines()
+        self.assertEqual(production.components_availability_state, "late")
+        self._assert_line(line, problem="late", expected_date=self._day(20).date(), days_late=10, date_differs=False)
+
+    def test_old_receipt_date(self):
+        """A receipt from before the upgrade to Odoo 20 can still have the old date."""
+        part, production = self._simple(5, start=10)
+        order = self._purchase(part, arrival=20)
+        order.picking_ids.move_ids.with_context(date_planned_set_ids=set(order.order_line.ids)).date = self._day(4)
+        self.assertEqual(order.order_line.date_planned.date(), self._day(20).date())
+        line = self._lines()
         self.assertEqual(production.components_availability_state, "expected", "Odoo does not see the delay")
         self._assert_line(line, problem="late", expected_date=self._day(20).date(), days_late=10, date_differs=True)
         self.assertIn(format_date(self.env, self._day(4).date()), line.note)
-        order.picking_ids.move_ids.date = self._day(20)
-        self._assert_line(self._lines(), problem="late", days_late=10, date_differs=False, note=False)
 
     def test_receipt_moved(self):
         """The later date of the two counts. A receipt that was moved needs no note."""
@@ -160,7 +168,7 @@ class TestShortages(ShortageCase):
     def test_vendor_is_earlier(self):
         part, _production = self._simple(5, start=10)
         self._purchase(part, arrival=14).order_line.date_planned = self._day(3)
-        self._assert_line(self._lines(), problem="late", expected_date=self._day(14).date(), date_differs=False)
+        self._assert_line(self._lines(), problem="in_time", expected_date=self._day(3).date(), date_differs=False)
 
     def test_overdue(self):
         part, production = self._simple(5, start=10)
@@ -238,6 +246,7 @@ class TestShortages(ShortageCase):
         """Odoo creates the child order and the purchase itself."""
         route = self.env.ref("stock.route_warehouse0_mto")
         route.active = True
+        (route | self.warehouse.manufacture_pull_id.route_id | self.warehouse.buy_pull_id.route_id).product_selectable = True
         routes = [(6, 0, (route | self.warehouse.manufacture_pull_id.route_id).ids)]
         buy = [(6, 0, (route | self.warehouse.buy_pull_id.route_id).ids)]
         raw = self._product("Raw", route_ids=buy, seller_ids=[(0, 0, {"partner_id": self.vendor.id, "delay": 3})])
@@ -250,7 +259,7 @@ class TestShortages(ShortageCase):
         self.assertIn(order.name, self._lines(child).note)
         order.button_confirm()
         order.order_line.date_planned = self._day(60)
-        self._assert_line(self._lines(child), problem="late", document=order.name, date_differs=True)
+        self._assert_line(self._lines(child), problem="late", document=order.name, date_differs=False)
 
     def test_steps(self):
         """Receipt in three steps, production in three steps."""

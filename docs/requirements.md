@@ -1,6 +1,6 @@
 # Requirements: Production Shortages
 
-Module `dnw_mrp_shortage`, Odoo 19, Community and Enterprise.
+Module `dnw_mrp_shortage`, Odoo 20, Community and Enterprise.
 
 ## The problem
 
@@ -15,10 +15,9 @@ Standard Odoo shows part of the answer:
 | Overview of a manufacturing order | One order at a time. |
 | Replenishment | Suggests what to buy. It does not say which order waits, or that an ordered part comes too late. |
 
-Odoo also does not see two kinds of delay. We repeated both on Odoo 19 Community:
+Odoo also does not see this delay: the receipt should have come last week, and the manufacturing order still says "expected". An automatic test shows this on Odoo 20.
 
-1. The buyer enters a later date on the purchase order. The receipt keeps the old date, and the manufacturing order still looks fine.
-2. The receipt should have come last week. The manufacturing order still says "expected".
+A later date on the purchase order is no longer a problem: Odoo 20 moves the receipt too. Receipts from before an upgrade to Odoo 20 can still have the old date, so the list checks both.
 
 ## What the module does
 

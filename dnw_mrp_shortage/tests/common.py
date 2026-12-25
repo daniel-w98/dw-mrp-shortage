@@ -35,7 +35,7 @@ class ShortageCase(TransactionCase):
         return self.env["mrp.bom"].create({
             "product_tmpl_id": product.product_tmpl_id.id, "product_qty": 1, "company_id": self.env.company.id,
             "bom_line_ids": [Command.create({
-                "product_id": part[0].id, "product_qty": part[1], "product_uom_id": (part[2:] or [part[0].uom_id])[0].id,
+                "product_id": part[0].id, "product_qty": part[1], "uom_id": (part[2:] or [part[0].uom_id])[0].id,
             }) for part in parts], **values,
         })
 

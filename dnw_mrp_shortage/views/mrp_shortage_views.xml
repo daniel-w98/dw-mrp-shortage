@@ -9,24 +9,24 @@
                     <button name="action_refresh" type="object" string="Refresh" display="always"/>
                 </header>
                 <field name="res_id" column_invisible="1"/>
-                <field name="product_id"/>
+                <field name="product_id" width="[190]"/>
                 <field name="quantity" width="75px"/>
-                <field name="uom_id" groups="uom.group_uom"/>
+                <field name="uom_id" width="60px" groups="uom.group_uom"/>
                 <field name="production_id" width="150px"/>
-                <field name="needed_date" width="125px" decoration-danger="needed_date &lt; current_date"/>
-                <field name="problem" width="115px" widget="badge" decoration-danger="problem in ('none', 'overdue')"
+                <field name="needed_date" width="110px" decoration-danger="needed_date &lt; current_date"/>
+                <field name="problem" width="100px" widget="badge" decoration-danger="problem in ('none', 'overdue')"
                        decoration-warning="problem in ('late', 'blocked')" decoration-success="problem == 'in_time'"/>
                 <field name="expected_date" width="100px"/>
                 <field name="days_late" optional="show" width="80px" invisible="not days_late"/>
                 <field name="document" width="115px"/>
-                <button name="action_open_document" type="object" title="Open the order or receipt that brings the part" icon="fa-external-link" invisible="not res_id"/>
-                <field name="partner_id" optional="show"/>
+                <button name="action_open_document" type="object" title="Open the order or receipt that brings the part" icon="east" width="40px" invisible="not res_id"/>
+                <field name="partner_id" width="[125]" optional="show"/>
                 <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
-                <field name="note" optional="show"/>
+                <field name="note" width="[215]" optional="show"/>
                 <field name="warehouse_id" optional="hide" groups="stock.group_stock_multi_warehouses"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
                 <field name="create_date" optional="hide"/>
-                <button name="action_open_forecast" type="object" title="Forecast of the part" icon="fa-area-chart"/>
+                <button name="action_open_forecast" type="object" title="Forecast of the part" icon="area_chart" width="40px"/>
             </list>
         </field>
     </record>

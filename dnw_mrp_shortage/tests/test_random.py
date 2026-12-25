@@ -19,8 +19,8 @@ class TestRandom(ShortageCase):
                 if quantity:
                     self._stock(part, quantity)
             bom = self._bom(self._product(f"Machine {seed}"), *((part, rng.randint(1, 3)) for part in parts))
-            productions = self.env["mrp.production"].union(*(
-                self._production(bom, rng.randint(1, 6), start=rng.randint(1, 30)) for _number in range(rng.randint(1, 4))))
+            productions = self.env["mrp.production"].union(
+                self._production(bom, rng.randint(1, 6), start=rng.randint(1, 30)) for _number in range(rng.randint(1, 4)))
             incoming = defaultdict(float)
             for _number in range(rng.randint(0, 5)):
                 part, quantity = rng.choice(parts), rng.randint(1, 12)
